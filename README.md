@@ -86,7 +86,9 @@ Run any command with `-h` to see its flags.
 
 ## Install
 
-Someday needs macOS. Build it from source:
+Someday needs macOS. Download `Someday.app` from the [latest release](https://github.com/Jonezzyboy/someday/releases/latest) (Apple Silicon and Intel). It isn't notarized, so right-click it and choose **Open** the first time.
+
+Or build it from source:
 
 ```sh
 go install github.com/wailsapp/wails/v2/cmd/wails@latest
