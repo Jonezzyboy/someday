@@ -112,3 +112,7 @@ go test ./...                   # Go tests
 ```
 
 The app is Go and Wails v2 with a vanilla TypeScript frontend. The app icon and menu bar glyph are drawn in `build/appicon.svg` and `build/trayicon.svg`. Re-render the PNGs after you edit them.
+
+## License
+
+[MIT](LICENSE)
