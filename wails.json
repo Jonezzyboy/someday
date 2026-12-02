@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Someday",
+  "outputfilename": "Someday",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Alan Jones",
+    "email": "22507709+Jonezzyboy@users.noreply.github.com"
+  },
+  "info": {
+    "productName": "Someday",
+    "productVersion": "0.1.0",
+    "comments": "Inbox for future app ideas, code snippets and bugs",
+    "copyright": "\u00a9 2026 Alan Jones"
+  }
+}

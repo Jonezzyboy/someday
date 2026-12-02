@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Someday</title>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-top"></div>
+  <nav id="views" aria-label="Views"></nav>
+  <h2 class="side-heading" id="tags-heading">Tags</h2>
+  <nav id="tagnav" aria-labelledby="tags-heading"></nav>
+  <div class="side-foot">
+    <button id="open-settings" class="side-btn" type="button">Settings</button>
+    <button id="open-palette" class="side-btn" type="button">Commands <kbd>⌘K</kbd></button>
+  </div>
+</aside>
+<section class="pane">
+  <header class="titlebar">
+    <div class="brand">
+      <h1 id="view-title">Inbox</h1>
+      <span id="summary"></span>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input id="search" type="search" placeholder="Search all ideas" aria-label="Search all ideas"/>
+      <kbd>⌘F</kbd>
+    </div>
+  </header>
+  <div class="scroller">
+    <main>
+      <form id="form" class="composer">
+        <input id="title" placeholder="Capture an idea, snippet or bug…" aria-label="Title" autocomplete="off" required/>
+        <textarea id="notes" placeholder="Notes — Markdown, paste screenshots or stack traces" aria-label="Notes" rows="2"></textarea>
+        <div class="extra">
+          <input id="tags" placeholder="#tags" aria-label="Tags" autocomplete="off"/>
+          <input id="link" placeholder="Link — URL, ~/code/repo or JIRA-123" aria-label="Link" autocomplete="off"/>
+        </div>
+        <div class="composer-foot">
+          <fieldset class="segmented" aria-label="Kind">
+            <label><input type="radio" name="kind" value="app" checked/><span>app</span></label>
+            <label><input type="radio" name="kind" value="code"/><span>code</span></label>
+            <label><input type="radio" name="kind" value="bug"/><span>bug</span></label>
+          </fieldset>
+          <button id="priority" class="chip-btn" type="button">No priority</button>
+          <button id="pin" class="chip-btn" type="button" aria-pressed="false">Pin</button>
+          <span class="hint" id="hint">⌘↵ to add</span>
+          <button id="cancel" class="ghost" type="button" hidden>Cancel</button>
+          <button id="submit" class="primary">Add</button>
+        </div>
+      </form>
+      <div id="banner" class="banner" hidden></div>
+      <div class="toolbar">
+        <fieldset class="segmented" id="filter" aria-label="Filter by kind"></fieldset>
+        <button id="tag-filter" class="chip-btn" type="button" hidden></button>
+      </div>
+      <ul id="list"></ul>
+    </main>
+  </div>
+</section>
+
+<dialog id="palette" class="palette" aria-label="Command palette">
+  <input placeholder="Type a command or search ideas…" aria-label="Command" autocomplete="off"/>
+  <ul role="listbox"></ul>
+</dialog>
+
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Settings</h2>
+    <section>
+      <h3>Data folder</h3>
+      <div class="field-row">
+        <code id="data-dir"></code>
+        <button id="choose-dir" class="ghost" type="button">Change…</button>
+      </div>
+      <p class="help">Pick a folder in iCloud Drive, Dropbox or a git repo to sync between machines. If it already holds Someday ideas, those open instead; otherwise yours are copied there.</p>
+    </section>
+    <section>
+      <h3>Quick capture</h3>
+      <p class="help">Press <kbd>⌥Space</kbd> anywhere for a small capture panel: type, press ↵, and you are back where you were.</p>
+    </section>
+    <section>
+      <h3>Jira</h3>
+      <div class="grid">
+        <label>Site<input name="jiraSite" placeholder="https://you.atlassian.net"/></label>
+        <label>Email<input name="jiraEmail" type="email"/></label>
+        <label>Project key<input name="jiraProject" placeholder="DEV"/></label>
+        <label>Issue type<input name="jiraIssueType" placeholder="Task"/></label>
+        <label class="wide">API token<input name="jiraToken" type="password" autocomplete="off"/></label>
+      </div>
+      <p class="help">The token is stored in your macOS Keychain.</p>
+    </section>
+    <div class="sheet-foot">
+      <button class="ghost" value="cancel">Cancel</button>
+      <button class="primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="./src/main.ts" type="module"></script>
+</body>
+</html>
