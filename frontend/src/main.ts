@@ -281,8 +281,11 @@ function renderBanner() {
     h('button', {class: 'primary', type: 'button', textContent: 'Review', onclick: dismiss('review')}));
 }
 
-function icon(name: 'link' | 'issue' | 'pin') {
+type Glyph = 'link' | 'folder' | 'issue' | 'pin';
+
+function icon(name: Glyph) {
   const paths = {
+    folder: 'M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.5h4.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z',
     link: 'M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1',
     issue: 'M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8 6.5v3',
     pin: 'M9.5 2.5l4 4-2 1-2.5 2.5.5 2.5-1 1-6-6 1-1 2.5.5L8.5 4.5z',
@@ -294,7 +297,12 @@ function icon(name: 'link' | 'issue' | 'pin') {
   return svg;
 }
 
-const shortLink = (link: string) =>
+const isPath = (link: string) => /^[~/]/.test(link);
+
+// A path shows its last two folders, the part that tells repos apart; the full path is in the tooltip.
+const shortPath = (path: string) => path.replace(/\/+$/, '').split('/').slice(-2).join('/');
+
+const shortLink = (link: string) => isPath(link) ? shortPath(link) :
   link.replace(/^https?:\/\/(www\.)?/, '').replace(/^github\.com\//, '').replace(/\/browse\//, ' ').replace(/\/$/, '');
 
 function actionButton(label: string, onclick: () => void, cls = '') {
@@ -323,14 +331,14 @@ function row(idea: Idea) {
     isStale(idea) ? h('span', {class: 'stale', textContent: 'stale'}) : null,
     h('time', {textContent: relative(idea.created), title: `Updated ${relative(idea.updated)}`}));
 
-  const chip = (label: string, glyph: 'link' | 'issue', target: string) =>
+  const chip = (label: string, glyph: Glyph, target: string) =>
     h('button', {class: 'chip', type: 'button', title: target, onclick: (e: Event) => { e.stopPropagation(); act(() => App.OpenLink(target)); }},
-      icon(glyph), label);
+      icon(glyph), h('span', {textContent: label}));
   const meta = idea.tags.length || idea.link || idea.issue
     ? h('div', {class: 'meta'},
       ...idea.tags.map(t => h('button', {class: 'chip tagchip', type: 'button', textContent: `#${t}`,
         onclick: (e: Event) => { e.stopPropagation(); tagFilter = t; render(); }})),
-      idea.link ? chip(shortLink(idea.link), 'link', idea.link) : null,
+      idea.link ? chip(shortLink(idea.link), isPath(idea.link) ? 'folder' : 'link', idea.link) : null,
       idea.issue ? chip(shortLink(idea.issue), 'issue', idea.issue) : null)
     : null;
 
